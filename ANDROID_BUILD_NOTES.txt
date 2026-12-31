@@ -1,0 +1,6 @@
+برای خروجی APK:
+- موتور: Godot 4.3+
+- Renderer: GL Compatibility
+- Orientation: Landscape
+- Android SDK + OpenJDK لازم است.
+- این ZIP سورس پروژه است و APK از پیش کامپایل‌شده داخل آن نیست.
