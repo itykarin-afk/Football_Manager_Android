@@ -28,9 +28,12 @@ jobs:
           cp -a /root/.local/share/godot/export_templates/4.3.stable "$HOME/.local/share/godot/export_templates/"
 
           SETTINGS_FILE="$HOME/.config/godot/editor_settings-4.3.tres"
-          printf '\\nexport/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"\\nexport/android/android_sdk_path = "/usr/lib/android-sdk"\\n' >> "$SETTINGS_FILE"
+          printf '\nexport/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"\\nexport/android/android_sdk_path = "/usr/lib/android-sdk"\\n' >> "$SETTINGS_FILE"
 
           test -s /root/debug.keystore
+          mkdir -p "$HOME/.android"
+          cp /root/debug.keystore "$HOME/.android/debug.keystore"
+          chmod 600 "$HOME/.android/debug.keystore"
           test -s "$HOME/.local/share/godot/export_templates/4.3.stable/android_debug.apk"
 
       - name: Install Android SDK packages
