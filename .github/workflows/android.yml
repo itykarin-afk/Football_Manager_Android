@@ -57,6 +57,8 @@ jobs:
       - name: Export Android APK
         run: |
           mkdir -p build/android
+          adb start-server
+          adb devices
           godot --headless --verbose --path . \
             --export-debug "Android" \
             build/android/FootballManager.apk
